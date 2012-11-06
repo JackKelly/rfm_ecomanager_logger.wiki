@@ -1,0 +1,10 @@
+Command-line options:
+
+
+{| class="wikitable"
+|-
+! scope="col" | Command
+! scope="col" | Description
+|-
+| <code>--promiscuous</code> || Attempt to pair with all unknown transmitters.
+|}

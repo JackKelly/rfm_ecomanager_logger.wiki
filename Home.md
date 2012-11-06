@@ -1,1 +1,0 @@
-Welcome to the rfm_ecomanager_logger wiki!

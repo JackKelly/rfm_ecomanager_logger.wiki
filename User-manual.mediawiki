@@ -6,5 +6,5 @@ Command-line options:
 ! scope="col" | Command
 ! scope="col" | Description
 |-
-| <code>--promiscuous</code> || Attempt to pair with all unknown transmitters.
+| <code>--edit</code> || Pair with new transmitters and edit existing transmitters.
 |}

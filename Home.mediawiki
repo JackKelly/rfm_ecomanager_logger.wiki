@@ -18,6 +18,8 @@ There are two modes for adding new transmitters:
 * <code>require_pair_request = ON</code> (default): only pair with transmitters whose "pair" button has been pressed within the last 30 seconds.  This is the best mode when using brand-new transmitters.
 * <code>require_pair_request = OFF</code> : This mode allows you to teach <code>rfm_ecomanager_logger</code> about a transmitter without having to press the "pair" button (instead you can press the on/off button on an EDF IAM or just wait for a data packet from a whole-house TX).  Note that this only works if you have previously paired your transmitters to a receiver (i.e. this is because transmitters do not have a valid ID when brand-new.  They have to be paired at least once).
 
+You can toggle <code>require_pair_request</code> ON/OFF by pressing <code>t</code> (for '''t'''oggle).
+
 The first task is to teach the system about your whole-house transmitter(s).  For each whole-house transmitter:
 
 # press the pairing button on the transmitter

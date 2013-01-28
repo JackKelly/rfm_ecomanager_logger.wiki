@@ -1,3 +1,9 @@
+== Overall guide to logging ==
+
+=== Requirements ===
+
+* A Nanode (or similar) running [https://github.com/JackKelly/rfm_edf_ecomanager/ rfm_edf_ecomanager]
+
 == User Manual == 
 
 Before you can do any logging, you need to teach the system about your sensors.  Start this process by running the command <code>rfm_ecomanager_logger/rfm_ecomanager_logger.py --edit</code>.  It takes a few seconds for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.  I recommend pressing <code>?</code> to see acquaint yourself with the available commands.

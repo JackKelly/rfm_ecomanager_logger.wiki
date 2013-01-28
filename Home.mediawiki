@@ -20,7 +20,13 @@ There are two modes for adding new transmitters:
 
 You can toggle <code>require_pair_request</code> ON/OFF by pressing <code>t</code> (for '''t'''oggle).
 
+=== Step-by-step guide for brand-new sensors ===
+
 The first task is to teach the system about your whole-house transmitter(s).  For each whole-house transmitter:
 
 # press the pairing button on the transmitter
 # type <code>n</code> (for '''n'''ew)
+# 
+
+=== Step-by-step guide for previously paired sensors ===
+

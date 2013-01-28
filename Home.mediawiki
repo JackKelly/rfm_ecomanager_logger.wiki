@@ -1,15 +1,3 @@
-== Command-line options ==
-
-{| class="wikitable"
-|-
-! scope="col" | Command
-! scope="col" | Description
-|-
-| <code>--edit</code> || Pair with new transmitters and edit existing transmitters.
-|}
-
-call <code>rfm_ecomanager_logger.py</code> with the <code>--help</code> option for more command line options.
-
 == User Manual == 
 
 Before you can do any logging, you need to teach the system about your sensors.  Start this process by running the command <code>rfm_ecomanager_logger/rfm_ecomanager_logger.py --edit</code>.  It takes a few seconds for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.  I recommend pressing <code>?</code> to see acquaint yourself with the available commands.

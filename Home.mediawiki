@@ -2,7 +2,12 @@
 
 === Requirements ===
 
-* A Nanode (or similar) running [https://github.com/JackKelly/rfm_edf_ecomanager/ rfm_edf_ecomanager]
+* A [http://www.nanode.eu/ Nanode] (or similar) with a 433MHz [http://www.hoperf.com/rf/fsk/21.htm RFM12b] wireless module.  The Nanode should running [https://github.com/JackKelly/rfm_edf_ecomanager/ rfm_edf_ecomanager]
+* A Linux computer connected to the Nanode using a USB to FTDI cable. The Linux computer needs to have Python installed.
+
+=== Reporting bugs ===
+
+Please report all bugs using the github issue tracker for the relevant project.
 
 == User Manual == 
 

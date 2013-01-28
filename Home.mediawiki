@@ -6,13 +6,12 @@
 * A Linux computer connected to the Nanode using a USB to FTDI cable. The Linux computer needs to have Python installed.
 * See [https://github.com/JackKelly/rfm_edf_ecomanager/wiki/Build-a-complete-logging-system "Build a complete logging system"] for detailed instructions for configuring Ubuntu server.
 * If you want to use the <code>lm</code> ('''l'''ogging '''m'''anager) bash script then you'll need to set the following environment variables to the relevant directories:
-<code>
+
    RFM_ECOMANAGER_LOGGER_DIR
    POWERSTATS_DIR
    BABYSITTER_DIR
    RFM_EDF_ECOMANAGER_DIR
    DATA_DIR
-</code>
 
 === Reporting bugs ===
 

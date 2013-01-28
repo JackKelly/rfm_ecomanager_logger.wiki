@@ -15,7 +15,8 @@
 
 === Reporting bugs ===
 
-Please report all bugs using the github issue tracker for the relevant project.
+* Please report all bugs using the github issue tracker for the relevant project
+* Please include the last few pages of <code>rfm_ecomanager_logger.log</code> in your bug report and state, in as much detail as possible, what your were trying to do and what went wrong.  Definitely include any error messages or exceptions.
 
 == User Manual == 
 

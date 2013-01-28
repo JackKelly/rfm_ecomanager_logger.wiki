@@ -35,6 +35,6 @@ For each IAM:
 # Unplug the IAM from the socket near your computer
 # Write the appliance name on the IAM using the supplied wet-erasable marker.
 
-When you've finished teaching the system about your IAMs, you can then go and plug your IAMs into their appropriate sockets.
+When you've finished teaching the system about your IAMs, press "q" to quit the training mode and return to the shell.  Don't forget to go and plug your IAMs into their appropriate sockets!
 
 When you have finished training and you have connected all your IAMs to their appropriate appliances, and you have connected your whole-house transmitter, then you can start logging by typing "lm start" (short for '''l'''ogging '''m'''anager start).

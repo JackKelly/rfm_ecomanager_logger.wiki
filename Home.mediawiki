@@ -12,7 +12,7 @@ call <code>rfm_ecomanager_logger.py</code> with the <code>--help</code> option f
 
 == User Manual == 
 
-Before you can do any logging, you need to teach the system about your sensors.  Start this process by running the command <code>rfm_ecomanager_logger/rfm_ecomanager_logger.py --edit</code>.  It takes a few seconds for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.  Press <code>?</code> to see all available commands.
+Before you can do any logging, you need to teach the system about your sensors.  Start this process by running the command <code>rfm_ecomanager_logger/rfm_ecomanager_logger.py --edit</code>.  It takes a few seconds for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.  I recommend pressing <code>?</code> to see acquaint yourself with the available commands.
 
 There are two modes for adding new transmitters:
 * <code>require_pair_request = ON</code> (default): only pair with transmitters whose "pair" button has been pressed within the last 30 seconds.  This is the best mode when using brand-new transmitters.
@@ -24,9 +24,29 @@ You can toggle <code>require_pair_request</code> ON/OFF by pressing <code>t</cod
 
 The first task is to teach the system about your whole-house transmitter(s).  For each whole-house transmitter:
 
-# press the pairing button on the transmitter
-# type <code>n</code> (for '''n'''ew)
-# 
+# press and hold the pairing button on the transmitter for about ten seconds (until the LED flashes)
+# type <code>n</code> (for '''n'''ew).  You should see the line <code>Listening for transmitters for 30 seconds (press CTRL-C to abort)...</code>
+# After a few seconds, you should see a line similar to <code>Pair request received from 501. Accept? [Y/n/c]:</code>.  Press Y to accept, n to refuse this transmitter and c to cancel the pairing process.
+# Next you will see <code>List the detected_sensors inputs used on this transmitter, separated by a comma. Default=[1] :</code>.  Press enter to accept the default (unless you are using multiple CT clamps on a single transmitter, in which case enter the ports on the transmitter to which you have connected CT clamps).
+# Next, you'll see <code>New name for sensor []:</code>.  Wnter a name for the transmitter (for whole-house transmitters, enter "aggregate")
+# Next, you'll see <code>Is this an aggregate channel? [Y/n/c]:</code> say "Y" (yes) if this transmitter is a whole-house transmitter
+# Next you'll see <code>New log channel or 0 to not log [1]:</code>.  Press enter to accept the default channel number.
+# Finally, when you're back to the main menu, press <code>l</code> (lower case L) to list all transmitters to make sure your new transmitter is listed.
 
-=== Step-by-step guide for previously paired sensors ===
+Next, add each individual appliance monitor.  It's best to do these room-by-room (e.g. first do all the IAMs for the kitchen, then all IAMs for the living room etc).  This isn't an absolute requirement but it's good practice to keep related IAMs grouped together.
 
+For each IAM:
+
+# Press <code>n</code> again to add a new IAM
+# Plug the IAM into a convenient socket near your computer.  Turn it on (press the button on the IAM).  Press and hold the "pair" button until the LED flashes.
+# You'll see a line like <code>Pair request received from 1901271933. Accept? [Y/n/c]:</code>.  Press y to accept.
+# Next enter the name of the appliance (e.g. "kettle" or "tv" or "bedroom_lamp_1").
+# When asked "Is this an aggregate channel? [y/N/c]?" press enter to accept the default No.
+# When asked <code>New log channel or 0 to not log [2]</code> press enter to accept the default.
+# Finally, when back at the main menu, press "l" (lower case L) to list all appliances.
+# Unplug the IAM from the socket near your computer
+# Write the appliance name on the IAM using the supplied wet-erasable marker.
+
+When you've finished teaching the system about your IAMs, you can then go and plug your IAMs into their appropriate sockets.
+
+When you have finished training and you have connected all your IAMs to their appropriate appliances, and you have connected your whole-house transmitter, then you can start logging by typing "lm start" (short for '''l'''ogging '''m'''anager start).

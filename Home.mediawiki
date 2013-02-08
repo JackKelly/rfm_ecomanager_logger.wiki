@@ -7,7 +7,7 @@
 * See [https://github.com/JackKelly/rfm_edf_ecomanager/wiki/Build-a-complete-logging-system "Build a complete logging system"] for detailed instructions for configuring Ubuntu server.
 * If you want to use the <code>lm</code> ('''l'''ogging '''m'''anager) bash script then you'll need to set the following environment variables to the relevant directories:
 
-   LOGGER_BASE_DIR # the directory where all rfm_ecomanager_logger etc are installed
+   LOGGER_BASE_DIR # the directory where rfm_ecomanager_logger, powerstats and babysitter are installed
    DATA_DIR
 
 === Reporting bugs ===

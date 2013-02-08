@@ -19,10 +19,6 @@
 
 Before you can do any logging, you need to teach the system about your sensors.  Start this process by running the command <code>lm edit</code> from the terminal (The <code>lm</code> bash script, in turn, runs <code>rfm_ecomanager_logger/rfm_ecomanager_logger.py --edit</code> for you).  It takes a few seconds for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.
 
-=== Step-by-step guide for brand-new sensors ===
-
-Run <code>lm edit</code> from the Linux shell if you haven't already to start the editing mode of rfm_ecomanager_logger.
-
 The first task is to teach the system about your whole-house transmitter(s).  For each whole-house transmitter:
 
 # press and hold the pairing button on the transmitter for about ten seconds (until the LED flashes)

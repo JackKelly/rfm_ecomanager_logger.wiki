@@ -10,10 +10,7 @@
    LOGGER_BASE_DIR # the directory where rfm_ecomanager_logger, powerstats and babysitter are installed
    DATA_DIR
 
-=== Reporting bugs ===
 
-* Please report all bugs using the github issue tracker for the relevant project
-* Please include the last few pages of <code>rfm_ecomanager_logger.log</code> in your bug report and state, in as much detail as possible, what your were trying to do and what went wrong.  Definitely include any error messages or exceptions.
 
 == User Manual ==
 First, plug your Nanode into your logging PC.  Make sure the aerial is nice a straight like this:
@@ -64,3 +61,8 @@ When you have finished training and you have connected all your IAMs to their ap
 * <code>require_pair_request = OFF</code> : This mode allows you to teach <code>rfm_ecomanager_logger</code> about a transmitter without having to press the "pair" button (instead you can press the on/off button on an EDF IAM or just wait for a data packet from a whole-house TX).  Note that this only works if you have previously paired your transmitters to a receiver (i.e. this is because transmitters do not have a valid ID when brand-new.  They have to be paired at least once).
 
 You can toggle <code>require_pair_request</code> ON/OFF by pressing <code>t</code> (for '''t'''oggle).
+
+=== Reporting bugs ===
+
+* Please report all bugs using the github issue tracker for the relevant project
+* Please include the last few pages of <code>rfm_ecomanager_logger.log</code> in your bug report and state, in as much detail as possible, what your were trying to do and what went wrong.  Definitely include any error messages or exceptions.

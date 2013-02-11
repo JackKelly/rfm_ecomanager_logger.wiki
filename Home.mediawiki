@@ -16,7 +16,11 @@
 * Please include the last few pages of <code>rfm_ecomanager_logger.log</code> in your bug report and state, in as much detail as possible, what your were trying to do and what went wrong.  Definitely include any error messages or exceptions.
 
 == User Manual ==
-SSH into your logging box (or connect a keyboard and monitor).  e.g. I would run <code>ssh jack@jack-logger</code> from my laptop while connected to my home network.
+First, plug your Nanode into your logging PC.  Make sure the aerial is nice a straight like this:
+
+[[http://farm9.staticflickr.com/8237/8465902824_17a8f377ed_c.jpg]]
+
+Turn your logging PC on.  Wait about 3 minutes for it to boot.  SSH into your logging box (or connect a keyboard and monitor).  e.g. I would run <code>ssh jack@jack-logger</code> from my laptop while connected to my home network.
 
 The very first task is to make sure you have the most up-to-date code from github.  Run <code>lm update</code> from your Linux shell.
 

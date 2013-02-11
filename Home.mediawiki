@@ -15,7 +15,9 @@
 * Please report all bugs using the github issue tracker for the relevant project
 * Please include the last few pages of <code>rfm_ecomanager_logger.log</code> in your bug report and state, in as much detail as possible, what your were trying to do and what went wrong.  Definitely include any error messages or exceptions.
 
-== User Manual == 
+== User Manual ==
+SSH into your logging box (or connect a keyboard and monitor).  e.g. I would run <code>ssh jack@jack-logger</code> from my laptop while connected to my home network.
+
 The very first task is to make sure you have the most up-to-date code from github.  Run <code>lm update</code> from your Linux shell.
 
 <code>lm</code> is a bash script designed to make it easy to start, stop and monitor the logging process. "lm" is short for "'''l'''ogging '''m'''anager".
@@ -24,12 +26,12 @@ Before you can do any logging, you need to teach the system about your sensors. 
 
 The first task is to teach the system about your whole-house transmitter(s).  For each whole-house transmitter:
 
-# press and hold the pairing button on the transmitter for about ten seconds (until the LED flashes)
+# press and hold the pairing button on the transmitter until the LED flashes (you usually have to press for about 6 seconds)
 # type <code>n</code> (for '''n'''ew).  You should see the line <code>Listening for transmitters for 30 seconds (press CTRL-C to abort)...</code>
 # After a few seconds, you should see a line similar to <code>Pair request received from 501. Accept? [Y/n/c]:</code>.  Press Y to accept, n to refuse this transmitter and c to cancel the pairing process.
 # Next you will see <code>List the detected_sensors inputs used on this transmitter, separated by a comma. Default=[1] :</code>.  Press enter to accept the default (unless you are using multiple CT clamps on a single transmitter, in which case enter the ports on the transmitter to which you have connected CT clamps).
 # Next, you'll see <code>New name for sensor []:</code>.  Assuming this sensor is measuring your whole-house consumption, please enter the name "aggregate".  If this CT clamp is connected to a single appliance then enter the appliance's name.
-# Next, you'll see <code>Is this an aggregate channel? [Y/n/c]:</code> say "Y" (yes) if this transmitter is a whole-house transmitter
+# Next, you'll see <code>Is this an aggregate channel? [Y/n/c]:</code> Enter "Y" (yes) if this transmitter is a whole-house transmitter
 # Next you'll see <code>New log channel or 0 to not log [1]:</code>.  Press enter to accept the default channel number.
 # Finally, when you're back to the main menu, press <code>l</code> (lower case L) to list all transmitters to make sure your new transmitter is listed.
 
@@ -37,19 +39,20 @@ Next, add each individual appliance monitor.  It's best to do these room-by-room
 
 For each IAM:
 
-# Press <code>n</code> again to add a new IAM
 # Plug the IAM into a convenient socket near your computer.  Turn it on (press the button on the IAM).  Press and hold the "pair" button until the LED flashes.
-# You'll see a line like <code>Pair request received from 1901271933. Accept? [Y/n/c]:</code>.  Press y to accept.
+# Press <code>n</code> again to add a new IAM
+# You'll see a line like <code>Pair request received from 1901271933. Accept? [Y/n/c]:</code>.  Press enter to accept.
 # Next enter the name of the appliance (e.g. "kettle" or "tv" or "bedroom_lamp_1").
 # When asked "Is this an aggregate channel? [y/N/c]?" press enter to accept the default No.
 # When asked <code>New log channel or 0 to not log [2]</code> press enter to accept the default.
-# Finally, when back at the main menu, press "l" (lower case L) to list all appliances.
+# Finally, when back at the main menu, press "l" (lower case L) to list all appliances to make sure your new sensor is listed.
 # Unplug the IAM from the socket near your computer
 # Write the appliance name on the IAM using the supplied wet-erasable marker.
+# Repeat this process until you have labelled all your IAMs.
 
-When you've finished teaching the system about your IAMs, press "q" to quit the training mode and return to the shell.  Don't forget to go and plug your IAMs into their appropriate sockets!
+When you've finished teaching the system about your IAMs, press "q" to quit the training mode and return to the shell.  Now plug your IAMs into their appropriate sockets around your house!
 
-When you have finished training and you have connected all your IAMs to their appropriate appliances, and you have connected your whole-house transmitter, then you can start logging by typing <code>sudo lm start</code>.  Wait a minute or so and then type <code>lm check</code> to check the logger and babysitter are running.  As a final check type <code>lm data</code> and you should see data tick by on the screen (press <code>CTRL+C</code> to exit).  Logout and your logging PC will silently continue to log data for you!
+When you have finished training and you have connected all your IAMs to their appropriate appliances, and you have connected your whole-house transmitter, then you can start logging by typing <code>sudo lm start</code>.  Wait a minute or so and then type <code>lm check</code> to check the logger and babysitter are running.  As a final check type <code>lm data</code> and you should see data tick by on the screen (press <code>CTRL+C</code> to exit).  Logout and your logging PC will silently continue to log data for you!  It will also send an email if a transmitter goes quiet for more than 500 seconds.  You should also get an email every morning with some stats about the last 24 hours' logging.
 
 === Two modes for adding new transmitters ===
 

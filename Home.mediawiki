@@ -38,12 +38,12 @@ The first task is to teach the system about your whole-house transmitter(s).  Fo
 # Next you'll see <code>New log channel or 0 to not log [1]:</code>.  Press enter to accept the default channel number.
 # Finally, when you're back to the main menu, press <code>l</code> (lower case L) to list all transmitters to make sure your new transmitter is listed.
 
-Next, add each individual appliance monitor.  It's best to do these room-by-room (e.g. first do all the IAMs for the kitchen, then all IAMs for the living room etc).  This isn't an absolute requirement but it's good practice to keep related IAMs grouped together.
+Next, add each individual appliance monitor (IAM).  It's best to do these room-by-room (e.g. first do all the IAMs for the kitchen, then all IAMs for the living room etc).  This isn't an absolute requirement but it's good practice to keep related IAMs grouped together.
 
 For each IAM:
 
 # Plug the IAM into a convenient socket near your computer.  Turn it on (press the button on the IAM).  Press and hold the "pair" button until the LED flashes.
-# Press <code>n</code> again to add a new IAM
+# Press <code>n</code> to add a new sensor
 # You'll see a line like <code>Pair request received from 1901271933. Accept? [Y/n/c]:</code>.  Press enter to accept.
 # Next enter the name of the appliance (e.g. "kettle" or "tv" or "bedroom_lamp_1").
 # When asked "Is this an aggregate channel? [y/N/c]?" press enter to accept the default No.
@@ -53,9 +53,11 @@ For each IAM:
 # Write the appliance name on the IAM using the supplied wet-erasable marker.
 # Repeat this process until you have labelled all your IAMs.
 
-When you've finished teaching the system about your IAMs, press "q" to quit the training mode and return to the shell.  Now plug your IAMs into their appropriate sockets around your house!
+When you've finished teaching the system about your IAMs, press <code>q</code> to quit the training mode and return to the shell.  Now plug your IAMs into their appropriate sockets around your house!
 
 When you have finished training and you have connected all your IAMs to their appropriate appliances, and you have connected your whole-house transmitter, then you can start logging by typing <code>sudo lm start</code>.  Wait a minute or so and then type <code>lm check</code> to check the logger and babysitter are running.  As a final check type <code>lm data</code> and you should see data tick by on the screen (press <code>CTRL+C</code> to exit).  Logout and your logging PC will silently continue to log data for you!  It will also send an email if a transmitter goes quiet for more than 500 seconds.  You should also get an email every morning with some stats about the last 24 hours' logging.
+
+You don't need to worry about the rest of this manual unless you want to use the system in a non-standard way.
 
 === Two modes for adding new transmitters ===
 

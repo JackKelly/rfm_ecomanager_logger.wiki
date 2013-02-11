@@ -17,7 +17,13 @@
 
 == User Manual == 
 
-Before you can do any logging, you need to teach the system about your sensors.  Start this process by running the command <code>lm edit</code> from the terminal (The <code>lm</code> bash script, in turn, runs <code>rfm_ecomanager_logger/rfm_ecomanager_logger.py --edit</code> for you).  It takes a few seconds for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.
+The very first task is to make sure you have the most up-to-date code.  Run <code>lm update</code>.
+
+<code>lm</code> is a bash script designed to make it easy to start, stop and monitor the logging process. "lm" is short for "'''l'''ogging '''m'''anager".
+
+Before you can do any logging, you need to teach the system about your sensors.  Start this process by running the command <code>sudo lm edit</code> from the terminal.
+
+It takes a few seconds after entering <code>sudo lm edit</code> for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.
 
 The first task is to teach the system about your whole-house transmitter(s).  For each whole-house transmitter:
 
@@ -46,7 +52,7 @@ For each IAM:
 
 When you've finished teaching the system about your IAMs, press "q" to quit the training mode and return to the shell.  Don't forget to go and plug your IAMs into their appropriate sockets!
 
-When you have finished training and you have connected all your IAMs to their appropriate appliances, and you have connected your whole-house transmitter, then you can start logging by typing <code>lm start</code> (short for '''l'''ogging '''m'''anager start).  Wait a minute or so and then type <code>lm check</code> to check the logger and babysitter are running.  As a final check type <code>lm data</code> and you should see data tick by on the screen (press <code>CTRL+C</code> to exit).  Logout and your logging PC will silently continue to log data for you!
+When you have finished training and you have connected all your IAMs to their appropriate appliances, and you have connected your whole-house transmitter, then you can start logging by typing <code>sudo lm start</code>.  Wait a minute or so and then type <code>lm check</code> to check the logger and babysitter are running.  As a final check type <code>lm data</code> and you should see data tick by on the screen (press <code>CTRL+C</code> to exit).  Logout and your logging PC will silently continue to log data for you!
 
 === Two modes for adding new transmitters ===
 

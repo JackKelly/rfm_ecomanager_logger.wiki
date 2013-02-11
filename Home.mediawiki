@@ -23,7 +23,7 @@ Turn your logging PC on.  Wait about 3 minutes for it to boot.  SSH into your lo
 
 The very first task is to make sure you have the most up-to-date code from github.  Run <code>lm update</code> and it should update four "modules" from github.
 
-<code>lm</code> is a bash script designed to make it easy to start, stop and monitor the logging process. "lm" is short for "'''l'''ogging '''m'''anager".
+<code>lm</code> is a bash script designed to make it easy to start, stop and monitor the logging process. "lm" is short for "'''L'''ogging '''M'''anager".
 
 Before you can do any logging, you need to teach the system about your sensors.  Start this process by running the command <code>sudo lm edit</code> from the terminal.  It takes a few seconds for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.
 

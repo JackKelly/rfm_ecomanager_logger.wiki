@@ -20,9 +20,7 @@ The very first task is to make sure you have the most up-to-date code from githu
 
 <code>lm</code> is a bash script designed to make it easy to start, stop and monitor the logging process. "lm" is short for "'''l'''ogging '''m'''anager".
 
-Before you can do any logging, you need to teach the system about your sensors.  Start this process by running the command <code>sudo lm edit</code> from the terminal.
-
-It takes a few seconds after entering <code>sudo lm edit</code> for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.
+Before you can do any logging, you need to teach the system about your sensors.  Start this process by running the command <code>sudo lm edit</code> from the terminal.  It takes a few seconds for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.
 
 The first task is to teach the system about your whole-house transmitter(s).  For each whole-house transmitter:
 

@@ -21,7 +21,7 @@ First, plug your Nanode into your logging PC.  Make sure the five wires are nice
 
 Turn your logging PC on.  Wait about 3 minutes for it to boot.  SSH into your logging computer (or connect a keyboard and monitor).  e.g. I would run <code>ssh jack@jack-logger</code> from my laptop while connected to my home network.
 
-The very first task is to make sure you have the most up-to-date code from github.  Run <code>lm update</code> from your Linux shell.
+The very first task is to make sure you have the most up-to-date code from github.  Run <code>lm update</code> and it should update four "modules" from github.
 
 <code>lm</code> is a bash script designed to make it easy to start, stop and monitor the logging process. "lm" is short for "'''l'''ogging '''m'''anager".
 

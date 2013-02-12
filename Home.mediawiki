@@ -44,7 +44,7 @@ Next, add each individual appliance monitor (IAM).  It's best to do these room-b
 
 For each IAM:
 
-# Plug the IAM into a convenient socket near your computer.  Turn it on (press the [[http://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/IEC5009_Standby_Symbol.svg/18px-IEC5009_Standby_Symbol.svg.png]] button on the IAM so the red LED turns on).  Press and hold the "pair" button until the LED flashes.
+# Plug the IAM into a convenient socket near your computer.  Turn it on (press the [[http://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/IEC5009_Standby_Symbol.svg/18px-IEC5009_Standby_Symbol.svg.png]] button on the IAM so the red LED turns on).  Press and hold the "pair" button until the LED turns off (the pairing button is between the red LED and the [[http://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/IEC5009_Standby_Symbol.svg/18px-IEC5009_Standby_Symbol.svg.png]] button; you'll need a tooth pick or something similar to reach the button). The red LED should start flashing slowly indicating that the IAM is now broadcasting a pairing request.
 # Press <code>n</code> to add a new sensor
 # You'll see a line like <code>Pair request received from 1901271933. Accept? [Y/n/c]:</code>.  Press enter to accept.
 # Next enter the name of the appliance (e.g. "kettle" or "tv" or "bedroom_lamp_1").

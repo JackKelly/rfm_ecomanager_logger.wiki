@@ -19,7 +19,7 @@ First, plug your Nanode into your logging PC.  Make sure the five wires are nice
 
 (If you are curious about the weird wires: the single vertical wire is the aerial whilst the four horizontal wires make up the [http://en.wikipedia.org/wiki/Ground_plane ground plane].  The ground plane isn't essential but it should improve the RF performance.  All five wires are 1/4 the wavelength of a 433MHz radio wave.)
 
-Turn your logging PC on.  Wait about 3 minutes for it to boot.  SSH into your logging computer (or connect a keyboard and monitor).  e.g. I would run <code>ssh jack@jack-logger</code> from my laptop while connected to my home network.
+Turn your logging PC on.  Wait about 3 minutes for it to boot.  SSH into your logging computer from your laptop (which must be connected to the same home network as your logging machine).  For my MSc students, your computer is called <USERNAME>-logger and your have your own account on the machine.  e.g. I would run <code>ssh jack@jack-logger</code> from my laptop while connected to my home network.
 
 The very first task is to make sure you have the most up-to-date code from github.  Run <code>lm update</code> and it should update four "modules" from github.
 

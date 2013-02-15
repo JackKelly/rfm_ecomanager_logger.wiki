@@ -38,7 +38,7 @@ The first task is to teach the system about your whole-house transmitter:
 # Next you'll see <code>New log channel or 0 to not log [1]:</code>.  Press enter to accept the default channel number.
 # Finally, when you're back to the main menu, press <code>l</code> (lower case L) to list all transmitters to make sure your new transmitter is listed.
 
-Next, add each individual appliance monitor (IAM).  It's best to do these room-by-room (e.g. first do all the IAMs for the kitchen, then all IAMs for the living room etc).  This isn't an absolute requirement but it's good practice to keep related IAMs grouped together.
+Next, add each individual appliance monitor (IAM).
 
 For each IAM:
 

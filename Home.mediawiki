@@ -17,19 +17,17 @@ First, plug your Nanode into your logging PC.  Make sure the five wires are nice
 
 [[http://farm9.staticflickr.com/8237/8465902824_17a8f377ed_c.jpg]]
 
-(If you are curious about the weird wires: the single vertical wire is the aerial whilst the four horizontal wires make up the [http://en.wikipedia.org/wiki/Ground_plane ground plane].  The ground plane isn't essential but it should improve the RF performance.  All five wires are 1/4 the wavelength of a 433MHz radio wave.)
+(If you are curious about the weird wires: the single vertical wire is the aerial whilst the four horizontal wires make up the [http://en.wikipedia.org/wiki/Ground_plane ground plane].  The ground plane isn't essential but both theory and my empirical testing suggests that it improves RF performance.  All five wires are 1/4 the wavelength of a 433MHz radio wave.)
 
-Turn your logging PC on.  Wait about 3 minutes for it to boot.  SSH into your logging computer from your laptop (which must be connected to the same home network as your logging machine).  For my MSc students, your computer is called <USERNAME>-logger and your have your own account on the machine.  e.g. I would run <code>ssh jack@jack-logger</code> from my laptop while connected to my home network.
+Turn your logging PC on.  Wait about 3 minutes for it to boot.  SSH into your logging computer from your laptop (which must be connected to the same home network as your logging machine).  For my MSc students, your computer is called <code><USERNAME>-logger</code> and your have your own account on the machine.  e.g. I would run <code>ssh jack@jack-logger</code> from my laptop while connected to my home network.
 
 The very first task is to make sure you have the most up-to-date code from github.  Run <code>lm update</code> and it should update four "modules" from github.
 
-<code>lm</code> is a bash script designed to make it easy to start, stop and monitor the logging process. "lm" is short for "'''L'''ogging '''M'''anager".
+[https://github.com/JackKelly/rfm_ecomanager_logger/blob/master/lm <code>lm</code> is a bash script] designed to make it easy to start, stop and monitor the logging process. "lm" is short for "'''L'''ogging '''M'''anager".
 
-Next, check that the system date and time are correct.  Type <code>date</code>.  If the time is wrong then install the Network Time Protocol Daemon.  Type <code>sudo apt-get install ntp</code>.
+Before you can do any logging, you need to "pair" each of your sensors with the logging system, and to give each sensor a name.  Start this process by running the command <code>sudo lm edit</code> from the terminal.  It takes a few seconds for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.
 
-Before you can do any logging, you need to teach the system about your sensors.  Start this process by running the command <code>sudo lm edit</code> from the terminal.  It takes a few seconds for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.
-
-The first task is to teach the system about your whole-house transmitter(s).  For each whole-house transmitter:
+The first task is to teach the system about your whole-house transmitter:
 
 # press and hold the pairing button on the transmitter until the LED flashes (you usually have to press for about 6 seconds)
 # type <code>n</code> (for '''n'''ew).  You should see the line <code>Listening for transmitters for 30 seconds (press CTRL-C to abort)...</code>

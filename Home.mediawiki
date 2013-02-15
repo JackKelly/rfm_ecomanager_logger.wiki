@@ -31,7 +31,7 @@ The first task is to teach the system about your whole-house transmitter:
 
 # press and hold the pairing button on the transmitter until the LED flashes (you usually have to press for about 6 seconds)
 # type <code>n</code> (for '''n'''ew).  You should see the line <code>Listening for transmitters for 30 seconds (press CTRL-C to abort)...</code>
-# After a few seconds, you should see a line similar to <code>Pair request received from 501. Accept? [Y/n/c]:</code>.  Press Y to accept, n to refuse this transmitter and c to cancel the pairing process.
+# After a few seconds, you should see a line similar to <code>Pair request received from 501. Accept? [Y/n/c]:</code>.  Press Y to accept, n to refuse this transmitter and c to cancel the pairing process.  (Whenever your see a prompt like <code>[Y/n/c]</code> the default option is the capitalised option which can be activated by just pressing enter)
 # Next you will see <code>List the detected_sensors inputs used on this transmitter, separated by a comma. Default=[1] :</code>.  Press enter to accept the default (unless you are using multiple CT clamps on a single transmitter, in which case enter the ports on the transmitter to which you have connected CT clamps).
 # Next, you'll see <code>New name for sensor []:</code>.  Assuming this sensor is measuring your whole-house consumption, please enter the name "aggregate".  If this CT clamp is connected to a single appliance then enter the appliance's name.
 # Next, you'll see <code>Is this an aggregate channel? [Y/n/c]:</code> Enter "Y" (yes) if this transmitter is a whole-house transmitter

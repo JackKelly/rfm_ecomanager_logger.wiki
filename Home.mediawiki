@@ -25,6 +25,8 @@ The very first task is to make sure you have the most up-to-date code from githu
 
 [https://github.com/JackKelly/rfm_ecomanager_logger/blob/master/lm <code>lm</code> is a bash script] designed to make it easy to start, stop and monitor the logging process. "lm" is short for "'''L'''ogging '''M'''anager".
 
+Now make sure any old data files and sensor config files and log files are gone by running <code>sudo lm reset</code>.
+
 Before you can do any logging, you need to "pair" each of your sensors with the logging system, and to give each sensor a name.  Start this process by running the command <code>sudo lm edit</code> from the terminal.  It takes a few seconds for the Nanode to be initialised and then you'll be greeted with the prompt <code>Enter command (or ? for help):</code>.
 
 The first task is to teach the system about your whole-house transmitter:

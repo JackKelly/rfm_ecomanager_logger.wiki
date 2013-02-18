@@ -125,7 +125,7 @@ Optional. [https://github.com/JackKelly/powerstats powerstats] is used for creat
 
 === Optional: start logging when system restarts ===
 
-  sudo crontab -e
+Edit your crontab by running <code>sudo crontab -e</code>
 
 Add the following line:
 
@@ -146,6 +146,8 @@ Create a rsync.sh file:
   
   # Run rsync
   rsync -avz --password-file=/usr/local/logger/rsync/pass.txt $DATA_DIR/ rsync://USER@SERVER:PORT/USER
+
+<code>chmod a+x rsync.sh</code> (make the script executable)
 
 Create a <code>pass.txt</code> file with your rsync password.
 
@@ -185,13 +187,13 @@ You'll need to create an [http://linux.die.net/man/5/rsyncd.conf ~/.rsyncd/rsync
  path = /DATA/PATH/ON/SERVER/USER2
  auth users = USER2
 
-Then create and populate the /HOME/DIR/.rsyncd/PASSWORDS_FILE
+Then create and populate the <code>/HOME/DIR/.rsyncd/PASSWORDS_FILE</code>
 
 Finally, start the server with
 
  
  rsync --daemon --config=/HOME/DIR.rsyncd/rsyncd.conf
-  
+
 More info:
 
 * [http://rsync.samba.org/ftp/rsync/rsync.html]
@@ -212,10 +214,12 @@ total size but also the same geometry).
 
 === Tweaks for each PC after cloning ===
 
-# Modify the following files:
-## <code>$LOGGER_BASE_DIR/babysitter/email_config.py</code> (send babysitter emails to the correct person / people)
-## <code>$LOGGER_BASE_DIR/rsync/rsync.sh</code> (modify destination and user)
-## <code>$LOGGER_BASE_DIR/rsync/pass.txt</code> (modify password)
-## <code>/etc/network/interfaces</code> (add user's WiFi details)
-## <code>/etc/hostname</code> (I used computer names in the form <code><USER>-logger</code> e.g. "<code>jack-logger</code>")
-## <code>/etc/hosts</code> (modify the hostname which maps to <code>127.0.1.1</code>, this needs to be the same as in <code>/etc/hostname</code>)
+Modify the following files:
+
+# <code>$LOGGER_BASE_DIR/babysitter/email_config.py</code> (send babysitter emails to the correct person / people)
+# <code>$LOGGER_BASE_DIR/rsync/rsync.sh</code> (modify destination and user)
+# <code>$LOGGER_BASE_DIR/rsync/pass.txt</code> (modify password)
+# <code>/etc/network/interfaces</code> (add user's WiFi details)
+# <code>/etc/hostname</code> (I used computer names in the form <code><USER>-logger</code> e.g. "<code>jack-logger</code>")
+# <code>/etc/hosts</code> (modify the hostname which maps to <code>127.0.1.1</code>, this needs to be the same as in <code>/etc/hostname</code>)
+

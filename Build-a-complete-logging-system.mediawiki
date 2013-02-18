@@ -1,3 +1,5 @@
+This page describes the full process of setting up a complete power logging system.  This is based on the system I (Jack) used to log power data from my own home, as well as the homes of several Imperial MSc students.
+
 == Shopping list ==
 
 === Atom PC with WiFi ===

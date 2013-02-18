@@ -4,7 +4,7 @@
 
 * A [http://www.nanode.eu/ Nanode] (or similar) with a 433MHz [http://www.hoperf.com/rf/fsk/21.htm RFM12b] wireless module.  The Nanode should be loaded with [https://github.com/JackKelly/rfm_edf_ecomanager/ rfm_edf_ecomanager]
 * A Linux computer connected to the Nanode using a USB to FTDI cable. The Linux computer needs to have Python installed.
-* See [https://github.com/JackKelly/rfm_edf_ecomanager/wiki/Build-a-complete-logging-system "Build a complete logging system"] for detailed instructions for configuring Ubuntu server.
+* See [[Build a complete logging system]] for detailed instructions for configuring Ubuntu server.
 * If you want to use the <code>lm</code> ('''l'''ogging '''m'''anager) bash script then you'll need to set the following environment variables to the relevant directories:
 
    LOGGER_BASE_DIR # the directory where rfm_ecomanager_logger, powerstats and babysitter are installed

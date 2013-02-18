@@ -66,7 +66,38 @@ You don't need to worry about the rest of this manual unless you want to use the
 
 You can toggle <code>require_pair_request</code> ON/OFF by pressing <code>t</code> (for '''t'''oggle).
 
-=== Reporting bugs ===
+== Further exploration of your data ==
+
+=== View data in real time for only one channel ===
+
+First find the current data directory.  This is the highest number subdirectory in <code>/data</code>.  Let's say the current data directory is <code>/data/X/</code>
+
+Then you can view the data for channel Y as it streams in by running <code>tail -f /data/X/channel_Y.dat</code>
+
+=== Draw those graphs in the babysitter emails on demand ===
+
+==== From a Linux or Mac computer ====
+
+The easiest way is to SSH into your logger box with X-forwarding enabled using <code>ssh USER@USER-logger -CX</code>
+
+(-C enables compression; -X enables X-forwarding)
+
+Once you've logged into your logging box, run <code>lm stats</code>
+
+That should produce a graph for all the data in the current data directory.  If you have more than a few day's worth of data then the graph will be very slow to navigate so you can manually select a time frame by manually controlling powerstats.  You'll need to find the UNIX timestamp for the start of the window you want.  You can do this using an [http://www.onlineconversion.com/unix_time.htm online UNIX timestamp converter].  Tell powerstats to start at START_TIMESTAMP by running:
+
+  cd /usr/local/logger/powerstats/powerstats/
+  ./powerstats --numeric-subdirs --start START_TIMESTAMP
+
+==== From a Windows PC ====
+
+If you are logging into your logging machine from a Windows box then it's hard to enable X forwarding.  If this is the case then you can tell powerstats to output an HTML-formatted graph like this:
+
+  mkdir ~/graphs
+  cd /usr/local/logger/powerstats/powerstats/
+  ./powerstats --numeric-subdirs --start START_TIMESTAMP --html-dir ~/graphs
+
+== Reporting bugs ==
 
 * Please report all bugs using the github issue tracker for the relevant project
 * Please include the last few pages of <code>rfm_ecomanager_logger.log</code> in your bug report and state, in as much detail as possible, what your were trying to do and what went wrong.  Definitely include any error messages or exceptions.

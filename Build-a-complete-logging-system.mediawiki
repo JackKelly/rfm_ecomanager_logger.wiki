@@ -213,9 +213,9 @@ total size but also the same geometry).
 === Tweaks for each PC after cloning ===
 
 # Modify the following files:
-## $LOGGER_BASE_DIR/babysitter/email_config.py (send babysitter emails to the correct person / people)
-## $LOGGER_BASE_DIR/rsync/rsync.sh (modify destination and user)
-## $LOGGER_BASE_DIR/rsync/pass.txt (modify password)
-## /etc/network/interfaces (add user's WiFi details)
-## /etc/hostname (I used computer names in the form <USER>-logger e.g. "jack-logger")
-## /etc/hosts (modify the hostname which maps to 127.0.1.1, this needs to be the same as in hostname)
+## <code>$LOGGER_BASE_DIR/babysitter/email_config.py</code> (send babysitter emails to the correct person / people)
+## <code>$LOGGER_BASE_DIR/rsync/rsync.sh</code> (modify destination and user)
+## <code>$LOGGER_BASE_DIR/rsync/pass.txt</code> (modify password)
+## <code>/etc/network/interfaces</code> (add user's WiFi details)
+## <code>/etc/hostname</code> (I used computer names in the form <code><USER>-logger</code> e.g. "<code>jack-logger</code>")
+## <code>/etc/hosts</code> (modify the hostname which maps to <code>127.0.1.1</code>, this needs to be the same as in <code>/etc/hostname</code>)

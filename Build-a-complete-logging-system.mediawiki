@@ -144,7 +144,7 @@ Create a rsync.sh file:
   #!/usr/bin/env bash
   
   # Add timestamp to log file
-  date +%Y-%m-%d\ %k:%M:%S >> /usr/local/logger/rsync/rsync_cron.log
+  date +%Y-%m-%d\ %k:%M:%S > /usr/local/logger/rsync/rsync_cron.log
   
   # Run rsync
   rsync -avz --password-file=/usr/local/logger/rsync/pass.txt $DATA_DIR/ rsync://USER@SERVER:PORT/USER
@@ -159,7 +159,7 @@ Finally, add a cron rule to run rsync.sh:
 
 Add the following line (this will run the script at 6:15am every morning):
 
-  15 6 * * * /usr/local/logger/rsync/rsync.sh > /usr/local/logger/rsync/rsync_cron.log 2>&1
+  15 6 * * * /usr/local/logger/rsync/rsync.sh >> /usr/local/logger/rsync/rsync_cron.log 2>&1
 
 ==== Server config ====
 

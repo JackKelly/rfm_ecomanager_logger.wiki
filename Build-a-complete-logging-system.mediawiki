@@ -45,7 +45,7 @@ For a complete shopping list to build an Atom PC see [http://jack-kelly.com/inte
 ## <code>sudo chgrp data /data /usr/local/logging</code>
 ## <code>sudo chmod g+w /data /usr/local/logging</code>
 
-== Enable WiFi ==
+=== Enable WiFi ===
 
 Add your WiFi details to /etc/network/interfaces
 
@@ -71,6 +71,7 @@ For example, mine looks like:
 
 === Set udev rules to allow access to Nanode ===
 Create a udev rules file.  <code>sudo nano /etc/udev/rules.d/nanode.rules</code>  Copy and paste this text into the file:
+
  SUBSYSTEM!="usb_device", ACTION!="add", GOTO="nanode_rules_end"
  
  # the following rule should be all on one line
@@ -95,7 +96,7 @@ This is the embedded C++ code which must be installed on the Nanode for logging 
 
 ==== Setup environment variables to use lm script ====
 
-rfm_ecomanager_logger provides a bash script called <code>lm</code> which provides a handy way to update all associated git repositories, start rfm_ecomanager_logger and babysitter, stop, print data etc.  For this script to work, we must install all the packages described on this page, and also set some environment variables:
+rfm_ecomanager_logger provides a bash script called <code>lm</code> which provides a handy way to update all associated git repositories, start rfm_ecomanager_logger and babysitter, stop, print data etc.  For this script to work, we must install all the packages described on this page, and also set some environment variables in the following way:
 
 <code>sudo emacs /etc/environment</code>
 
@@ -131,7 +132,13 @@ Edit your crontab by running <code>sudo crontab -e</code>
 
 Add the following line:
 
-  @reboot /usr/local/logger/rfm_ecomanager_logger/lm start > /usr/local/logger/rfm_ecomanager_logger/cron.log 2>&1
+  @reboot /usr/local/logger/rfm_ecomanager_logger/lm start 2>&1 >> /usr/local/logger/rfm_ecomanager_logger/cron.log
+
+Or, alternatively, if you would like the system to update the codebase on every restart then add:
+
+  @reboot /usr/local/logger/rfm_ecomanager_logger/lm boot 2>&1 >> /usr/local/logger/rfm_ecomanager_logger/cron.log
+
+It is also convenient to allow you to access <code>lm</code> using <code>sudo</code>.  Do this by running <code>sudo visudo</code> and add <code>:/usr/local/logger/rfm_ecomanager_logger</code> to <code>Defaults secure_path</code>
 
 === Optional: send data to a central server using rsync ===
 
@@ -159,7 +166,7 @@ Finally, add a cron rule to run rsync.sh:
 
 Add the following line (this will run the script at 6:15am every morning):
 
-  15 6 * * * /usr/local/logger/rsync/rsync.sh >> /usr/local/logger/rsync/rsync_cron.log 2>&1
+  15 6 * * * /usr/local/logger/rsync/rsync.sh 2>&1 >> /usr/local/logger/rsync/rsync_cron.log
 
 ==== Server config ====
 

@@ -138,7 +138,7 @@ Or, alternatively, if you would like the system to update the codebase on every 
 
   @reboot /usr/local/logger/rfm_ecomanager_logger/lm boot 2>&1 >> /usr/local/logger/rfm_ecomanager_logger/cron.log
 
-It is also convenient to allow you to access <code>lm</code> using <code>sudo</code>.  Do this by running <code>sudo visudo</code> and add <code>:/usr/local/logger/rfm_ecomanager_logger</code> to <code>Defaults secure_path</code>
+If you start logging at boot then the log files and processes will be owned by root so if you want to start or stop logging after boot you need to use sudo.  But, on Ubuntu, sudo doesn't inherit the PATH environment variable so it won't be able to find the lm script.  So it is also convenient to allow you to access <code>lm</code> using <code>sudo</code>.  Do this by running <code>sudo visudo</code> and add <code>:/usr/local/logger/rfm_ecomanager_logger</code> to <code>Defaults secure_path</code>
 
 === Optional: send data to a central server using rsync ===
 
@@ -146,7 +146,7 @@ It is also convenient to allow you to access <code>lm</code> using <code>sudo</c
 
   mkdir $LOGGER_BASE_DIR/rsync
 
-Create a rsync.sh file:
+Create a $LOGGER_BASE_DIR/rsync/rsync.sh file:
 
   #!/usr/bin/env bash
   

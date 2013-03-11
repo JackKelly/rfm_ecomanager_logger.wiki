@@ -26,11 +26,14 @@ For a complete shopping list to build an Atom PC see [http://jack-kelly.com/inte
 == Software Installation ==
 
 # Install [http://downloadcenter.intel.com/SearchResult.aspx?lang=eng&ProductFamily=Desktop+Boards&ProductLine=Intel%C2%AE+NM10+Chipset+Family+Boards&ProductProduct=Intel%C2%AE+Desktop+Board+DN2800MT&DownloadType=BIOS latest firmware for DN2800MT]
+# Configure the BIOS so that if the system loses and then regains power then it should revert to the previous power state (this means that if you have a power cut or if someone accidentally unplugs the logging PC then it should return to its logging duties simply by having the power returned to it.)
 # Install Ubuntu Server 64-bit.  Install Open SSH server (which can be done towards the end of the Ubuntu Server installation).
 # The PowerVR-based GMA3600 graphics on the Atom D2700 / D2800 is poorly supported on Linux. To get the terminal to work we need to disable LVDS (taken from [http://ubuntuforums.org/showthread.php?t=1953734&highlight=intel%20gma%203650&page=10 here]):
 ## SSH into your new Atom box.
 ## <code>sudo nano /etc/default/grub</code>
 ## Set <code>GRUB_CMDLINE_LINUX_DEFAULT="video=LVDS-1:d"</code> (delete splash and quiet).
+## Comment out <code>GRUB_HIDDEN_TIMEOUT=0</code>
+## Comment out <code>GRUB_HIDDEN_TIMEOUT_QUIET=true</code>
 ## Uncomment <code>GRUB_TERMINAL=console</code>
 ## Save and exit nano
 ## <code>sudo update-grub</code>

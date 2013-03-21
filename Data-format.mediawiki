@@ -4,7 +4,7 @@
 
 ==One <code>labels.dat</code> file==
 
-Maps channel number to appliance name.  The two columns are separated by a single space.  For example:
+Maps channel number to appliance name.  Channel numbers start at 1.  No leading zero.  The two columns are separated by a single space.  For example:
 
  1 aggregate
  2 boiler
@@ -19,7 +19,7 @@ Maps channel number to appliance name.  The two columns are separated by a singl
 
 ==At least one <code>channel_X.dat</code> file==
 
-The power data for each channel is recorded in a separate file.  This file has three columns (note that the original REDD data only has two columns).  All columns are integers, not reals.  The three columns are:
+The power data for each channel is recorded in a separate file.  This file has three columns (note that the original REDD data only has two columns).  All columns are integers, not real numbers.  The three columns are:
 
 # Unix timestamp
 # Power (Watts)
@@ -27,20 +27,20 @@ The power data for each channel is recorded in a separate file.  This file has t
 
 For example:
 
- 1363877654 2233
- 1363877661 2772
- 1363877667 2521
+ 1363877654 9
+ 1363877661 7
+ 1363877667 9
  1363877674 0 0
  1363877680 0
  1363877687 0
  1363877693 0
- 1363877700 2688 1
- 1363877707 2319
- 1363877713 2234
+ 1363877700 7 1
+ 1363877707 9
+ 1363877713 8
 
-In this example, the user pressed the power switch on the individual appliance monitor at 1363877674 and 1363877700.  The first switch press turned the switch off (0); the second switch press turned the switch on (1).  The motivation behind logging switch presses is that these switch presses indicate when the room was occupied.
+In this example, the user pressed the IAM's power switch at t=1363877674 and at t=1363877700.  The first switch press toggled the switch off (0); the second switch press toggled the switch on (1).  The motivation behind logging switch presses is that these switch presses provide some information about when the room was occupied.
 
-Recorded on-switch press events should be a perfectly clean signal (i.e. the only possible reason for an on-switch event appearing in the data is that the user pressed the switch). Unfortunately, off-switch presses may include a few false positives.  Occasionally the IAMs decide to turn themselves off (which is an event which is impossible to distinguish from a genuine button press).  Also, if power is lost and returned to the IAM within 12 seconds then this will be logged as an off-switch event (if the power is off for more than 12 seconds then the system assumes that the IAM was deliberately unplugged and hence the system will switch the IAM to its previous power state when it reappears; this auto switch event is not recorded).
+Recorded on-switch press events should be a perfectly clean signal (i.e. the only possible reason for an on-switch event appearing in the data is that the user pressed the switch). Unfortunately, off-switch presses may include a few false positives.  Occasionally IAMs decide to turn themselves off (which is an event which is impossible to distinguish from a genuine button press).  Also, if power is lost and returned to the IAM within 12 seconds then this will be logged as an off-switch event (if the power is off for more than 12 seconds then the system assumes that the IAM was deliberately unplugged and hence the system will switch the IAM to its previous power state when it reappears; this auto switch event is not recorded).
 
 =Two types of sensor=
 

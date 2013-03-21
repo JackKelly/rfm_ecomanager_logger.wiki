@@ -41,3 +41,21 @@ For example:
 In this example, the user pressed the power switch on the individual appliance monitor at 1363877674 and 1363877700.  The first switch press turned the switch off (0); the second switch press turned the switch on (1).  The motivation behind logging switch presses is that these switch presses indicate when the room was occupied.
 
 Recorded on-switch press events should be a perfectly clean signal (i.e. the only possible reason for an on-switch event appearing in the data is that the user pressed the switch). Unfortunately, off-switch presses may include a few false positives.  Occasionally the IAMs decide to turn themselves off (which is an event which is impossible to distinguish from a genuine button press).  Also, if power is lost and returned to the IAM within 12 seconds then this will be logged as an off-switch event (if the power is off for more than 12 seconds then the system assumes that the IAM was deliberately unplugged and hence the system will switch the IAM to its previous power state when it reappears; this auto switch event is not recorded).
+
+=Two types of sensor=
+
+==Individual Appliance Monitors: EDF Transmitter Plugs==
+
+[[https://shop.edfenergy.com/App_Themes/EDF/Images/Products/540.jpg]]
+
+[https://shop.edfenergy.com/Item.aspx?id=540&CategoryID=1 EDF Transmitter Plugs] measure the [http://en.wikipedia.org/wiki/AC_power real power] consumption of a single appliance.  For an informal comparison of an EDF transmitter plug versus a WattsUp meter, see [this blog post](http://jack-kelly.com/how_accurate_is_an_edf_individual_appliance_monitor).
+
+These sensors are transceivers (TRXs).  The base station polls each TRX in turn.  If a data packet from a TRX is lots in transmission then it is possible to re-poll for it.
+
+==Current Transformer (CT)==
+
+[[https://shop.edfenergy.com/App_Themes/EDF/Images/Products/547.jpg]]
+
+[http://en.wikipedia.org/wiki/Current_transformer Current transformers] clamp around either live or neutral power cable.  Alternating current flowing through the power cable induces an alternating magnetic field around the cable which, in turn, induces an alternating current in the current transformer sensor.  The specific EDF and Current Cost units used in this project only measure RMS current.  They do not measure voltage.  Hence they only provide an approximate measure of [http://en.wikipedia.org/wiki/AC_power apparent power] (measured in units of volt-amps (VA)).
+
+These transmitters have no ability to receive RF data so they are strictly transmitters (TXs).  They do not do carrier detection.  Instead they just squirt data onto the shared RF channel once every 6 seconds.  If a packet is lost then there is no opportunity to request for it to be sent again.

@@ -52,6 +52,8 @@ Recorded on-switch press events should be a perfectly clean signal (i.e. the onl
 
 These sensors are transceivers (TRXs).  The base station polls each TRX in turn.  If a data packet from a TRX is lots in transmission then it is possible to re-poll for it.
 
+One known issue with these EDF EcoManager Plugs is that occasionally they report an insanely high value for a single sample.  The <code>rfm_ecomanager_logger.Sensor.log_data_to_disk()</code> function filters out values above <code>MAX_POWER_FOR_IAM_CHAN</code> watts (currently set at 4kW) but this still lets through some incorrect values.
+
 ==Current Transformer (CT)==
 
 [[https://shop.edfenergy.com/App_Themes/EDF/Images/Products/547.jpg]]

@@ -19,11 +19,11 @@ Maps channel number to appliance name.  Channel numbers start at 1.  No leading 
 
 ==At least one <code>channel_X.dat</code> file==
 
-The power data for each channel is recorded in a separate file.  This file has three columns (note that the original REDD data only has two columns).  All columns are integers, not real numbers.  The three columns are:
+The power data for each channel is recorded in a separate file.  This file has three columns (note that the original REDD data only has two columns) separated by a space.  All columns are integers, not real numbers.  The three columns are:
 
 # Unix timestamp
 # Power (Watts)
-# Power button (this is a very sparse column)
+# Power button switch event (this is a very sparse column)
 
 For example:
 

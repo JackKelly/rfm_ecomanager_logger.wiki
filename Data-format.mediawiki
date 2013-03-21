@@ -48,7 +48,7 @@ Recorded on-switch press events should be a perfectly clean signal (i.e. the onl
 
 [[https://shop.edfenergy.com/App_Themes/EDF/Images/Products/540.jpg]]
 
-[https://shop.edfenergy.com/Item.aspx?id=540&CategoryID=1 EDF Transmitter Plugs] measure the [http://en.wikipedia.org/wiki/AC_power real power] consumption of a single appliance.  For an informal comparison of an EDF transmitter plug versus a WattsUp meter, see [this blog post](http://jack-kelly.com/how_accurate_is_an_edf_individual_appliance_monitor).
+[https://shop.edfenergy.com/Item.aspx?id=540&CategoryID=1 EDF Transmitter Plugs] measure the [http://en.wikipedia.org/wiki/AC_power real (active) power] consumption of a single appliance.  For an informal comparison of an EDF transmitter plug versus a WattsUp meter, see [this blog post](http://jack-kelly.com/how_accurate_is_an_edf_individual_appliance_monitor).
 
 These sensors are transceivers (TRXs).  The base station polls each TRX in turn.  If a data packet from a TRX is lots in transmission then it is possible to re-poll for it.
 

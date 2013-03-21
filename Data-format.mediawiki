@@ -1,4 +1,10 @@
-<code>rfm_ecomanager_logger</code> puts data into subdirectories in <code>$DATA_DIR</code> starting from <code>$DATA_DIR/000</code>.  Each subdirectory contains a <code>labels.dat</code> file which maps channel number to appliance name.  The two columns are separated by a single space.  For example:
+<code>rfm_ecomanager_logger</code> puts data into subdirectories in <code>$DATA_DIR</code> starting from <code>$DATA_DIR/000</code>.  If you don't want to set the environment variable <code>$DATA_DIR</code> then you can instead supply a base data directory to <code>rfm_ecomanager_logger</code> using the <code>--data-directory</code> command line option.
+
+Each subdirectory contains:
+
+==a <code>labels.dat</code> file==
+
+Maps channel number to appliance name.  The two columns are separated by a single space.  For example:
 
  1 aggregate
  2 boiler

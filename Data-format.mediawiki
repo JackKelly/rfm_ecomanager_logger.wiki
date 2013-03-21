@@ -1,0 +1,15 @@
+<code>rfm_ecomanager_logger</code> puts data into subdirectories in <code>$DATA_DIR</code> starting from <code>$DATA_DIR/000</code>.  Each subdirectory contains a <code>labels.dat</code> file which maps channel number to appliance name.  The two columns are separated by a single space.  For example:
+
+<code>
+1 aggregate
+2 boiler
+3 solar_thermal_pump
+4 laptop
+5 washing_machine
+6 dishwasher
+7 tv
+8 kitchen_lights
+9 htpc
+10 kettle
+</code>
+

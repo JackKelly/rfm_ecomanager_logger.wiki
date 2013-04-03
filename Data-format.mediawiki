@@ -21,7 +21,7 @@ Maps channel number to appliance name.  Channel numbers start at 1.  No leading 
 
 The power data for each channel is recorded in a separate file.  This file has three columns (note that the original REDD data only has two columns) separated by a space.  All columns are integers, not real numbers.  The three columns are:
 
-# Unix timestamp
+# Unix timestamp (either UTC or local timezone, see section on timezone below)
 # Power (Watts)
 # Power button switch event (this is a very sparse column)
 
@@ -41,6 +41,13 @@ For example:
 In this example, the user pressed the IAM's power switch at t=1363877674 and at t=1363877700.  The first  press toggled the IAM off (0); the second press toggled the IAM on (1).  The motivation behind logging switch press events is that these provide some (imperfect) information about when the room was occupied.
 
 Switch ''on'' events should be a perfectly clean recording (i.e. the only possible reason for an on-switch event appearing in the data is that the user pressed the switch). Unfortunately, ''off''-switch events may include a few false positives.  Occasionally IAMs decide to turn themselves off (which is an event which is impossible to distinguish from a genuine button press).  Also, if power is lost and returned to the IAM within 12 seconds then this will be logged as an off-switch event (if the power is off for more than 12 seconds then the system assumes that the IAM was deliberately unplugged and hence the system will switch the IAM to its previous power state when it reappears; this auto switch event is not recorded).
+
+===Timezone of recorded data and the <code>metadata.dat</code> file===
+Prior to the 3rd April 2013, the code would output timestamps using the local timezone.  But this makes life a little complicated when daylight saving times change.  So, on 3rd April 2013 the code was modified to:
+* use UTC throughout the code (including for the dat files)
+* output a <code>metadata.dat</code> file which includes a <code>timezone</code> field which explicitly states the timezone (UTC)
+
+In other words: if a specific data directory has a <code>metadata.dat</code> file then take the timezone from that file.  Otherwise, if <code>metadata.dat</code> is missing then assume the data was recorded using the local timezone (which is "Europe/London" for all data recorded by Imperial College London folks).
 
 =Two types of sensor=
 

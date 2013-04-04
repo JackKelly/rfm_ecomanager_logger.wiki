@@ -158,7 +158,13 @@ Create a $LOGGER_BASE_DIR/rsync/rsync.sh file:
   date +%Y-%m-%d\ %k:%M:%S > /usr/local/logger/rsync/rsync_cron.log
   
   # Run rsync
-  rsync -avz --password-file=/usr/local/logger/rsync/pass.txt $DATA_DIR/ rsync://USER@SERVER:PORT/USER
+  rsync -vzutr --password-file=/usr/local/logger/rsync/pass.txt $DATA_DIR/ rsync://USER@SERVER:PORT/USER
+  # -v verbose                                                                            
+  # -a archive mode (-r recursive, -l copy symlinks,                                      
+  #                  -p preserve permissions, -t preserve modification times,             
+  #                  -g preserve group, -o preserve owner, -D preserve device files)      
+  # -u update (skip files that are newer on the receiver)                                 
+  # -z compress                                                                           
 
 <code>chmod a+x rsync.sh</code> (make the script executable)
 

@@ -49,6 +49,9 @@ On 7th April 2013 the code was modified to output a <code>metadata.dat</code> fi
 
 All datasets recorded prior to 7th April 2013 were recorded in London so if there is no metadata.dat file then assume the local timezone is "Europe/London".
 
+===Duplicate timestamps===
+It is not impossible (although rather unlikely) for two consecutive timestamps to be identical.
+
 =Two types of sensor=
 
 ==Individual Appliance Monitors: EDF Transmitter Plugs==

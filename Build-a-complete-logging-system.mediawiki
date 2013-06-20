@@ -211,7 +211,7 @@ Then create and populate the <code>/HOME/DIR/.rsyncd/PASSWORDS_FILE</code>
 Finally, start the server with
 
  
- rsync --daemon --config=/HOME/DIR.rsyncd/rsyncd.conf
+ rsync --daemon --config=/HOME/DIR/.rsyncd/rsyncd.conf
 
 More info:
 

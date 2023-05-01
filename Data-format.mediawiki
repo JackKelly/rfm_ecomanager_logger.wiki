@@ -1,6 +1,6 @@
 <code>rfm_ecomanager_logger</code> puts data into subdirectories in <code>$DATA_DIR</code> starting from <code>$DATA_DIR/000</code>.  If you don't want to set the environment variable <code>$DATA_DIR</code> then you can instead supply a base data directory to <code>rfm_ecomanager_logger</code> using the <code>--data-directory</code> command line option.  A new subdirectory is created every time <code>rfm_ecomanager_logger</code> starts.
 
-=Each subdirectory contains=
+=Each subdirectory contains==
 
 ==One <code>labels.dat</code> file==
 
